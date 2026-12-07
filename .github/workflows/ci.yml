@@ -1,7 +1,7 @@
+
 name: Hello CI
 
 on:
-
   push:
     branches:
       - main
@@ -14,8 +14,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    steps:
+    env:
+      DB_USERNAME: root
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
 
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          MYSQL_DATABASE: CIDemo
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -p$MYSQL_ROOT_PASSWORD"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
       - name: Checkout source code
         uses: actions/checkout@v4
 
@@ -27,4 +44,4 @@ jobs:
           cache: maven
 
       - name: Build application
-        run: mvn clean package
+        run: ./mvnw clean verify
