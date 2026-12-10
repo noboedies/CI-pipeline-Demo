@@ -1,11 +1,10 @@
 package com.tausif.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.context.annotation.Configuration;
+
+import java.time.LocalDateTime;
 
 @Data
 @Entity
@@ -16,5 +15,11 @@ public class User {
     private Long id;
     private String name;
     private int age;
+    private String password;
+    private String email;
+    @Column(columnDefinition = "longblob", nullable = true)
     private byte[] profile;
+    private String role;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }
